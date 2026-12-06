@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MakTech Projects | Connecting Opportunities</title>
+
+<meta name="description" content="MakTech Projects connects clients with contractors, suppliers and service providers for construction, industrial and procurement projects in Zimbabwe.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark: #25282D;
+  --slate: #444B52;
+  --copper: #C87941;
+  --copper-dark: #A85F30;
+  --cream: #F4F0E9;
+  --white: #FFFFFF;
+  --grey: #777777;
+  --border: #E7E2DA;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+h1,h2,h3,h4 {
+  font-family: 'Manrope', sans-serif;
+}
+
+.container {
+  width: 90%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+.topbar {
+  background: var(--dark);
+  color: white;
+  padding: 9px 0;
+  font-size: 12px;
+}
+
+.topbar .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.navbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Manrope', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.logo span {
+  display: block;
+  color: var(--copper);
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--copper);
+}
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  background: var(--copper);
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--copper-dark);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background: var(--dark);
+}
+
+.btn-outline {
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+}
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg,rgba(25,27,30,.92),rgba(25,27,30,.65),rgba(25,27,30,.2)),
+    url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+}
+
+.hero-content {
+  max-width: 720px;
+  padding: 100px 0;
+}
+
+.eyebrow {
+  color: var(--copper);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font-size: clamp(42px,6vw,70px);
+  line-height: 1.12;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: #E0A477;
+}
+
+.hero p {
+  color: #E4E1DC;
+  font-size: 16px;
+  max-width: 590px;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.trust {
+  background: var(--cream);
+  padding: 23px 0;
+}
+
+.trust .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.trust strong {
+  font-size: 12px;
+  color: var(--slate);
+}
+
+section {
+  padding: 90px 0;
+}
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  font-size: clamp(29px,4vw,43px);
+  margin: 13px 0;
+}
+
+.section-heading p {
+  color: var(--grey);
+  font-size: 15px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.service-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .3s;
+  background: white;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.09);
+}
+
+.service-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.service-content {
+  padding: 23px;
+}
+
+.service-content small {
+  color: var(--copper);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.service-content h3 {
+  margin: 10px 0;
+  font-size: 19px;
+}
+
+.service-content p {
+  color: var(--grey);
+  font-size: 13px;
+}
+
+.about {
+  background: var(--cream);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about-grid img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.about-copy h2 {
+  font-size: 40px;
+  margin: 15px 0;
+}
+
+.about-copy p {
+  color: var(--grey);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.process {
+  background: var(--dark);
+  color: white;
+}
+
+.process .section-heading p {
+  color: #C8C6C2;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 25px;
+}
+
+.step {
+  border-top: 1px solid #686868;
+  padding-top: 20px;
+}
+
+.step strong {
+  color: var(--copper);
+  font-size: 34px;
+  font-family: 'Manrope';
+}
+
+.step h3 {
+  margin: 12px 0;
+}
+
+.step p {
+  color: #C8C6C2;
+  font-size: 13px;
+}
+
+.network {
+  background: white;
+}
+
+.partners {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.partner {
+  border: 1px solid var(--border);
+  padding: 32px 25px;
+  border-radius: 9px;
+}
+
+.partner h3 {
+  font-size: 21px;
+}
+
+.partner span {
+  color: var(--copper);
+}
+
+.partner p {
+  color: var(--grey);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.partner-note {
+  color: var(--grey);
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.cta {
+  background: var(--copper);
+  color: white;
+  padding: 48px 0;
+}
+
+.cta .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.cta h2 {
+  font-size: 30px;
+}
+
+.cta p {
+  font-size: 14px;
+}
+
+.contact {
+  background: var(--cream);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 50px;
+}
+
+.contact-info h2 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.contact-info p {
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.contact-info .detail {
+  margin-top: 25px;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+
+.contact-form {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  margin-bottom: 15px;
+}
+
+.form-field.full {
+  grid-column: 1/-1;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+input,select,textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 13px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-note {
+  font-size: 11px;
+  color: var(--grey);
+  margin-top: 12px;
+}
+
+footer {
+  background: #1E2024;
+  color: white;
+  padding: 55px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 35px;
+  padding-bottom: 35px;
+}
+
+footer h4 {
+  color: #D99A6E;
+  margin-bottom: 15px;
+}
+
+footer p,footer a {
+  color: #BDBDBD;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.footer-links {
+  display: grid;
+  gap: 10px;
+}
+
+.copyright {
+  border-top: 1px solid #444;
+  padding-top: 18px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+@media(max-width:850px) {
+  .menu-btn { display:block; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:82px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:25px;
+    flex-direction:column;
+  }
+  .nav-links.open { display:flex; }
+  .navbar>.btn { display:none; }
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .about-grid,.contact-grid { grid-template-columns:1fr; }
+  .steps { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:550px) {
+  .container { width:92%; }
+  .services-grid,.partners,.steps,.footer-grid {
+    grid-template-columns:1fr;
+  }
+  .hero { min-height:550px; }
+  .hero h1 { font-size:42px; }
+  .cta .container {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .form-grid { grid-template-columns:1fr; }
+  .form-field.full { grid-column:auto; }
+  .about-grid img { height:300px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>Project Sourcing · Procurement · Coordination</span>
+    <span>Harare, Zimbabwe | <a href="#contact" style="color:#E0A477">Contact Us</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" style="text-decoration:none;color:inherit">
+      <div class="logo">MAKTECH <span>PROJECTS</span></div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#network">Our Network</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn">Discuss a Project</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">Your project connection partner</div>
+
+    <h1>
+      Connecting Opportunities.
+      <span>Delivering Solutions.</span>
+    </h1>
+
+    <p>
+      We connect clients with capable contractors, suppliers
+      and service providers to help move construction,
+      industrial and procurement projects forward.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn">Tell Us About Your Project →</a>
+      <a href="#services" class="btn btn-outline">Explore Our Services</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="container">
+    <strong>PROJECT SOURCING</strong>
+    <strong>SUPPLIER CONNECTIONS</strong>
+    <strong>CONTRACTOR NETWORK</strong>
+    <strong>PROJECT COORDINATION</strong>
+  </div>
+</div>
+
+<section id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">What We Do</div>
+      <h2>Connecting the right people to the right projects.</h2>
+      <p>
+        We help clients identify suitable contractors,
+        suppliers and service providers for their project needs.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" alt="Construction project">
+        <div class="service-content">
+          <small>01 / BUILD</small>
+          <h3>Construction & Building</h3>
+          <p>Building works, renovations, roofing, doors, gates and aluminium works.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=80" alt="Industrial fabrication">
+        <div class="service-content">
+          <small>02 / ENGINEER</small>
+          <h3>Industrial & Fabrication</h3>
+          <p>Steel fabrication, metalwork and industrial installations.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Procurement warehouse">
+        <div class="service-content">
+          <small>03 / SOURCE</small>
+          <h3>Procurement & Supply</h3>
+          <p>Sourcing materials, equipment, machinery and specialist products.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Project coordination">
+        <div class="service-content">
+          <small>04 / CONNECT</small>
+          <h3>Project Sourcing</h3>
+          <p>Finding opportunities and connecting clients with suitable providers.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1473341304170-971fcad4f8c8?auto=format&fit=crop&w=900&q=80" alt="Energy infrastructure">
+        <div class="service-content">
+          <small>05 / POWER</small>
+          <h3>Electrical & Energy</h3>
+          <p>Connecting clients with solar and electrical service providers.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="Business partnership">
+        <div class="service-content">
+          <small>06 / PARTNER</small>
+          <h3>Business Partnerships</h3>
+          <p>Building commercial relationships and facilitating opportunities.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+
+    <img src="https://images.unsplash.com/photo-1503387762-592ded58ef4e?auto=format&fit=crop&w=1100&q=85" alt="Architecture and construction planning">
+
+    <div class="about-copy">
+      <div class="eyebrow">About MakTech Projects</div>
+      <h2>We make project connections work harder.</h2>
+
+      <p>
+        MakTech Projects is a project sourcing, procurement
+        and coordination business based in Zimbabwe.
+      </p>
+
+      <p>
+        We work to understand client requirements, identify
+        suitable service providers and connect the right
+        parties to help projects move forward.
+      </p>
+
+      <p>
+        Our approach is collaborative, practical and
+        focused on building lasting business relationships.
+      </p>
+
+      <a href="#contact" class="btn btn-dark">Work With Us →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">How We Work</div>
+      <h2>From requirement to the right connection.</h2>
+      <p>We make it easier to identify the right people and move projects forward.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <strong>01</strong>
+        <h3>Share Your Needs</h3>
+        <p>Tell us about your project and requirements.</p>
+      </div>
+
+      <div class="step">
+        <strong>02</strong>
+        <h3>We Identify Options</h3>
+        <p>We look for suitable contractors and suppliers.</p>
+      </div>
+
+      <div class="step">
+        <strong>03</strong>
+        <h3>Agree & Coordinate</h3>
+        <p>We clarify responsibilities and project arrangements.</p>
+      </div>
+
+      <div class="step">
+        <strong>04</strong>
+        <h3>Move Forward</h3>
+        <p>The relevant parties progress the agreed work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="network" id="network">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Our Business Network</div>
+      <h2>Better connections. Broader capabilities.</h2>
+      <p>
+        We build relationships with specialist businesses
+        to support different project requirements.
+      </p>
+    </div>
+
+    <div class="partners">
+
+      <div class="partner">
+        <h3>DAMZEC <span>INDUSTRIES</span></h3>
+        <p>Industrial and fabrication collaboration.</p>
+      </div>
+
+      <div class="partner">
+        <h3>FALCON <span>SYSTEMS</span></h3>
+        <p>Specialist systems and aluminium works.</p>
+      </div>
+
+      <div class="partner">
+        <h3>MAKTECH <span>DOORS</span></h3>
+        <p>Doors, gates and building solutions.</p>
+      </div>
+
+    </div>
+
+    <p class="partner-note">
+      Project participation and responsibilities are agreed
+      separately for each engagement. We welcome additional
+      qualified contractors and suppliers.
+    </p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div>
+      <h2>Have a project or opportunity?</h2>
+      <p>Let's discuss your requirements and find a way forward.</p>
+    </div>
+    <a href="#contact" class="btn btn-dark">Start a Conversation →</a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+
+    <div class="contact-info">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Let's talk about what you need.</h2>
+
+      <p>
+        Are you looking for a contractor, supplier or
+        project partner? Or are you a service provider
+        looking for new opportunities? Contact us.
+      </p>
+
+      <div class="detail">
+        <strong>Location</strong>
+        Harare, Zimbabwe
+      </div>
+
+      <div class="detail">
+        <strong>Phone / WhatsApp</strong>
+        <a href="https://wa.me/263789009829">+263 789 009 829</a>
+      </div>
+    </div>
+
+    <form class="contact-form" id="enquiryForm">
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label for="name">Your Name *</label>
+          <input id="name" name="name" required>
+        </div>
+
+        <div class="form-field">
+          <label for="company">Company</label>
+          <input id="company" name="company">
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email">
+        </div>
+
+        <div class="form-field">
+          <label for="type">Enquiry Type *</label>
+          <select id="type" name="type" required>
+            <option value="">Select</option>
+            <option>Client with a project</option>
+            <option>Contractor / Service Provider</option>
+            <option>Supplier</option>
+            <option>Business Partner</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-field full">
+          <label for="message">Tell Us About Your Requirement *</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <div class="form-field full">
+          <button type="submit" class="btn">
+            Send Enquiry via WhatsApp →
+          </button>
+          <p class="form-note">
+            Your enquiry will open in WhatsApp for you to send.
+          </p>
+        </div>
+
+      </div>
+    </form>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <div class="logo">MAKTECH <span>PROJECTS</span></div>
+        <p style="margin-top:18px;max-width:350px">
+          Connecting clients, contractors and suppliers
+          to create practical pathways for projects and
+          business opportunities.
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <div class="footer-links">
+          <a href="#about">About Us</a>
+          <a href="#services">Our Services</a>
+          <a href="#network">Our Network</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <div class="footer-links">
+          <a href="https://wa.me/263789009829">WhatsApp</a>
+          <a href="#contact">Project Enquiries</a>
+          <a href="#contact">Contractor Partnerships</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> MakTech Projects. All Rights Reserved.
+      | Harare, Zimbabwe
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  menuBtn.textContent =
+    navLinks.classList.contains('open') ? '×' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.textContent = '☰';
+  });
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const data = new FormData(this);
+
+  const message = `
+Hello MakTech Projects.
+
+Name: ${data.get('name')}
+Company: ${data.get('company') || 'Not provided'}
+Email: ${data.get('email') || 'Not provided'}
+Enquiry: ${data.get('type')}
+
+Details:
+${data.get('message')}
+`;
+
+  const url =
+    'https://wa.me/263789009829?text=' +
+    encodeURIComponent(message);
+
+  window.open(url, '_blank');
+});
+</script>
+
+</body>
+</html>
